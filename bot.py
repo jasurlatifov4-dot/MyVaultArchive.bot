@@ -1,19 +1,31 @@
+import os
+from flask import Flask
+from threading import Thread
+
+app_web = Flask('')
+
+@app_web.route('/')
+def home():
+    return "Bot is running!"
+
+def run_web():
+    port = int(os.environ.get("PORT", 10000))
+    app_web.run(host='0.0.0.0', port=port)
+
+Thread(target=run_web).start()
+
 import asyncio
 try:
     asyncio.get_event_loop()
 except RuntimeError:
     asyncio.set_event_loop(asyncio.new_event_loop())
+
 from pyrogram import Client, filters
-import os
 import json
 
-# Твои данные
 API_ID = 32596324
 API_HASH = "13729c6ff8bde8ec207648cae6353a6a"
-
-# Твой токен вставлен сюда
 BOT_TOKEN = "9256743364:AAGe-ci8dAgLyjUjRgHca54Lr9pT4uuTUVU"
-
 ADMIN_ID = 8353397313
 
 app = Client(
